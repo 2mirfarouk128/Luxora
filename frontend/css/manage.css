@@ -1,0 +1,166 @@
+/* ==========================================================================
+   LUXORA — Manage page styles (uses theme variables from style.css)
+   ========================================================================== */
+
+.manage-main {
+  padding: 110px 0 80px;
+  min-height: 100vh;
+}
+
+.manage-title {
+  font-family: var(--serif);
+  font-size: 40px;
+  margin: 0 0 8px;
+}
+
+.manage-subtitle {
+  color: var(--text-muted);
+  margin: 0 0 26px;
+}
+
+.manage-status {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin: 0 0 20px;
+}
+
+.manage-status.error { border-color: #b45a5a; color: #e08a8a; }
+.manage-status.success { border-color: var(--gold); color: var(--gold); }
+
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+
+.manage-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 26px;
+  margin-bottom: 34px;
+}
+
+.manage-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.manage-panel-head h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  margin: 0;
+}
+
+.manage-panel-actions { display: flex; gap: 10px; }
+
+/* ---- Form ---- */
+.hotel-form {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.hotel-form h3 { margin: 0 0 16px; font-family: var(--serif); }
+
+.hotel-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hotel-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hotel-form-grid label.full { grid-column: 1 / -1; }
+
+.hotel-form-grid input,
+.hotel-form-grid select,
+.hotel-form-grid textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.hotel-form-grid input:focus,
+.hotel-form-grid select:focus,
+.hotel-form-grid textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.hotel-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ---- Tables ---- */
+.table-wrap { overflow-x: auto; }
+
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.manage-table th,
+.manage-table td {
+  text-align: start;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.manage-table th {
+  font-weight: 500;
+  color: var(--gold);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.manage-table tbody tr:hover { background: var(--bg-soft); }
+
+.manage-table .cell-name { font-weight: 500; }
+
+.manage-table img.hotel-thumb {
+  width: 52px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.row-actions { display: flex; gap: 8px; }
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid #b45a5a;
+  color: #e08a8a;
+}
+
+.btn-danger:hover { background: rgba(180, 90, 90, 0.15); }
+
+@media (max-width: 900px) {
+  .hotel-form-grid { grid-template-columns: repeat(2, 1fr); }
+  .manage-panel-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .manage-title { font-size: 30px; }
+  .hotel-form-grid { grid-template-columns: 1fr; }
+}

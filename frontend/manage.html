@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage — LUXORA</title>
+  <meta name="description" content="LUXORA internal management page: hotel CRUD and bookings list.">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try { theme = localStorage.getItem('luxora-theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var lang = 'en';
+      try { lang = localStorage.getItem('luxora-lang') || 'en'; } catch (e) {}
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/manage.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2323262D'/><text x='16' y='22' font-family='serif' font-size='16' fill='%23C9A45C' text-anchor='middle'>L</text></svg>">
+</head>
+<body>
+
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo">LUXORA</a>
+      <div class="header-actions">
+        <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">
+          <span id="langToggleLabel">AR</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="manage-main">
+    <div class="container">
+      <h1 class="manage-title" data-i18n="manage.title">Manage LUXORA</h1>
+      <p class="manage-subtitle" data-i18n="manage.subtitle">Internal admin panel — hotels and bookings (accessed directly via manage.html)</p>
+      <p class="manage-status" id="manageStatus" hidden></p>
+
+      <!-- ============ Hotels ============ -->
+      <section class="manage-panel">
+        <div class="manage-panel-head">
+          <h2 data-i18n="manage.hotels">Hotels</h2>
+          <div class="manage-panel-actions">
+            <button class="btn btn-dark btn-sm" id="refreshHotels" type="button" data-i18n="manage.refresh">Refresh</button>
+            <button class="btn btn-gold btn-sm" id="showAddForm" type="button" data-i18n="manage.addHotel">Add Hotel</button>
+          </div>
+        </div>
+
+        <form id="hotelForm" class="hotel-form" hidden>
+          <h3 id="hotelFormTitle" data-i18n="manage.addHotel">Add Hotel</h3>
+          <div class="hotel-form-grid">
+            <label><span data-i18n="manage.form.name">Name</span><input type="text" id="hfName" required></label>
+            <label><span data-i18n="manage.form.location">Location</span><input type="text" id="hfLocation" required></label>
+            <label><span data-i18n="manage.form.category">Category</span>
+              <select id="hfCategory">
+                <option value="Hotel">Hotel</option>
+                <option value="Resort">Resort</option>
+                <option value="Villa">Villa</option>
+              </select>
+            </label>
+            <label><span data-i18n="manage.form.price">Price per night ($)</span><input type="number" id="hfPrice" min="1" step="1" required></label>
+            <label><span data-i18n="manage.form.rating">Rating (0–5)</span><input type="number" id="hfRating" min="0" max="5" step="0.1" required></label>
+            <label><span data-i18n="manage.form.reviews">Reviews count</span><input type="number" id="hfReviews" min="0" step="1" value="0"></label>
+            <label class="full"><span data-i18n="manage.form.description">Description</span><textarea id="hfDescription" rows="3" required></textarea></label>
+            <label class="full"><span data-i18n="manage.form.amenities">Amenities (comma separated)</span><input type="text" id="hfAmenities" placeholder="Wi-Fi, Pool, Spa"></label>
+            <label class="full"><span data-i18n="manage.form.images">Images (comma separated paths)</span><input type="text" id="hfImages" placeholder="assets/images/hotel-1.jpg, assets/images/room-1.jpg"></label>
+          </div>
+          <div class="hotel-form-actions">
+            <button type="submit" class="btn btn-gold" data-i18n="manage.form.save">Save Hotel</button>
+            <button type="button" class="btn btn-dark" id="cancelHotelForm" data-i18n="manage.form.cancel">Cancel</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="manage-table" id="hotelsTable">
+            <thead>
+              <tr>
+                <th data-i18n="manage.table.name">Name</th>
+                <th data-i18n="manage.table.location">Location</th>
+                <th data-i18n="manage.table.category">Category</th>
+                <th data-i18n="manage.table.price">Price</th>
+                <th data-i18n="manage.table.rating">Rating</th>
+                <th data-i18n="manage.table.rooms">Rooms</th>
+                <th data-i18n="manage.table.actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hotelsTableBody">
+              <tr><td colspan="7" data-i18n="manage.loading">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Bookings ============ -->
+      <section class="manage-panel">
+        <div class="manage-panel-head">
+          <h2 data-i18n="manage.bookings">Bookings</h2>
+          <div class="manage-panel-actions">
+            <button class="btn btn-dark btn-sm" id="refreshBookings" type="button" data-i18n="manage.refresh">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="manage-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th data-i18n="manage.book.ref">Reference</th>
+                <th data-i18n="manage.book.guest">Guest</th>
+                <th data-i18n="manage.book.hotel">Hotel</th>
+                <th data-i18n="manage.book.room">Room</th>
+                <th data-i18n="manage.book.checkIn">Check-in</th>
+                <th data-i18n="manage.book.checkOut">Check-out</th>
+                <th data-i18n="manage.book.guests">Guests</th>
+                <th data-i18n="manage.book.total">Total</th>
+                <th data-i18n="manage.book.status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+              <tr><td colspan="9" data-i18n="manage.loading">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/manage.js"></script>
+</body>
+</html>
