@@ -75,12 +75,8 @@ Luxora/
 2. Configure the environment variables:
 
    ```bash
-   cd backend
-   copy .env.example .env        
+   cd backend       
    ```
-
-   Then edit `backend/.env`:
-
    | Variable | Meaning | Example |
    |----------|---------|---------|
    | `PORT` | Port the Express server listens on | `3000` |
@@ -95,12 +91,9 @@ Luxora/
 
    or a local URI such as `mongodb://127.0.0.1:27017/luxora`.
 
-   The `.env` file must **never** be committed — it is excluded by `.gitignore`.
-   Note for Windows: if `npm` scripts are blocked by the PowerShell execution
-   policy, run `npm.cmd install` / `npm.cmd run seed` / `npm.cmd run dev`
-   instead.
-
-3. Install, seed and run (all from the `backend/` directory):
+   run `npm.cmd install` / `npm.cmd run seed` / `npm.cmd run dev`
+   
+4. Install, seed and run (all from the `backend/` directory):
 
    ```bash
    npm install
