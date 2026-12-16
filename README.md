@@ -76,7 +76,7 @@ Luxora/
 
    ```bash
    cd backend
-   copy .env.example .env        # Windows (macOS/Linux: cp .env.example .env)
+   copy .env.example .env        
    ```
 
    Then edit `backend/.env`:
@@ -90,7 +90,7 @@ Luxora/
    with your own credentials — never commit real values):
 
    ```
-   mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/luxora?retryWrites=true&w=majority
+   mongodb+srv://amirfaroukggsnp_db_user:pX9Dba1PTRShjGeT@CLUSTER.mongodb.net/luxora?retryWrites=true&w=majority
    ```
 
    or a local URI such as `mongodb://127.0.0.1:27017/luxora`.
